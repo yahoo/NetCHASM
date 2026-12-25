@@ -160,7 +160,7 @@ public:
     //! Parse the log level enum value from the given string.
     /*!
          Parse the log level enum value from the given human readable string. This function is static.
-         \param human readable represenation of the log level.
+         \param human readable representation of the log level.
          \return the HM_LOG_LEVEL.
      */
     static HM_LOG_LEVEL parseLogLevel(std::string& val);
@@ -247,7 +247,7 @@ protected:
 extern HMLogBase* hlog;
 //!  Template allowing the HMLog convenience function.
 /*
-    This template is inline wrapping the log level so the variadic parameter are only evaluated if the log should be written.
+    This template is inline wrapping the log level so the variadic parameters are only evaluated if the log should be written.
  */
 template <typename ... Args>
 inline void HMLog(const HM_LOG_LEVEL level, const char* buf, Args const& ... args)

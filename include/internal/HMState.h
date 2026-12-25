@@ -346,7 +346,7 @@ public:
     void generateDNSCheckList();
 
     /*
-         Generate the Remote host checks required in the Remote host check list. Populates the Remtoe host cache with empty entries.
+         Generate the Remote host checks required in the Remote host check list. Populates the Remote host cache with empty entries.
      */
 
     void generateRemoteHostCheckList();

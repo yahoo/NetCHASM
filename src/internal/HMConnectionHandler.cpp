@@ -102,7 +102,7 @@ HMConnectionHandler::createConnection(const HMConnectionCheck& check)
     }
     else
     {
-        HMLog(HM_LOG_ERROR, "Invalid shared remote check type, remote check type:", printRemoteCheckType(check.getRemoteCheckType()));
+        HMLog(HM_LOG_ERROR, "Invalid shared remote check type, remote check type: %s", printRemoteCheckType(check.getRemoteCheckType()).c_str());
 
     }
     return std::move(conn);

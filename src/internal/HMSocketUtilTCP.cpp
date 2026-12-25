@@ -39,7 +39,7 @@ HMSocketUtilTCP::createSocket()
     {
         if (setsockopt(m_socket, IPPROTO_IP, IP_TOS, &m_tos, sizeof(m_tos)) < 0)
         {
-            m_errorMsg = "Error setting TOS: ", getSystemError();
+            m_errorMsg = "Error setting TOS: " + getSystemError();
             m_reason = HM_REASON_INTERNAL_ERROR;
             return false;
         }
