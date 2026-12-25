@@ -147,7 +147,7 @@ HMRemoteHostGroupCache::queueRemoteCheck(string name, HMWorkQueue& queue, const 
     if(it == m_cache.end())
     {
         HMLog(HM_LOG_NOTICE,
-                "Missing Remote entry in cache in function queueRemtoeQuery for hostgroup %s",
+                "Missing Remote entry in cache in function queueRemoteCheck for hostgroup %s",
                 name.c_str());
         return false;
     }
@@ -172,7 +172,7 @@ HMRemoteHostGroupCache::queueRemoteCheck(string name, HMWorkQueue& queue, const 
                         HMIPAddress(AF_INET), datahostCheck, hostGroupIt->second));
             break;
         default:
-            HMLog(HM_LOG_ERROR, "% remote check type currently not supported", printRemoteCheckType(hostGroupIt->second.getRemoteCheckType()));
+            HMLog(HM_LOG_ERROR, "%s remote check type currently not supported", printRemoteCheckType(hostGroupIt->second.getRemoteCheckType()).c_str());
             return false;
     }
     remotelookup->m_start = HMTimeStamp::now();
@@ -217,7 +217,7 @@ HMRemoteHostGroupCache::queueRemoteLookups(HMWorkQueue& queue, HMEventLoop& even
                                 HMIPAddress(AF_INET), datahostCheck, hostGroupIt->second));
                     break;
                 default:
-                    HMLog(HM_LOG_ERROR, "% remote check type currently not supported", printRemoteCheckType(hostGroupIt->second.getRemoteCheckType()));
+                    HMLog(HM_LOG_ERROR, "%s remote check type currently not supported", printRemoteCheckType(hostGroupIt->second.getRemoteCheckType()).c_str());
                     continue;
 
             }
